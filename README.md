@@ -1,94 +1,114 @@
 <p align="center">
-  <img src="assets/logo.png" width="120" alt="Mash Deck Logo" />
+  <a href="https://github.com/maulana-mash/Mash-Deck">
+    <img src="assets/logo.png" alt="Logo Mash Deck" width="140" />
+  </a>
 </p>
 
 <h1 align="center">Mash Deck</h1>
 
-<hr />
-
 <p align="center">
-  <b>Android Virtual Controller Client (VSD2 Protocol)</b><br />
-  A high-performance, open-source macro keypad client for Android devices communicating directly over local Wi-Fi with encrypted WebSocket protocol, bi-directional sync, and multi-device profile slots.
+  <strong>Klien Pengendali Makro Virtual Android Berbasis Protokol VSD2 Terenkripsi</strong><br />
+  Alternatif open-source gratis tanpa langganan untuk Elgato Stream Deck Mobile di Android yang berkomunikasi langsung melalui Wi-Fi lokal menggunakan WebSocket terenkripsi (ECDH P-256 &amp; AES-256-GCM), sinkronisasi dua arah, dan slot profil multi-perangkat.
 </p>
 
 <p align="center">
   <a href="https://github.com/maulana-mash/Mash-Deck/releases/latest/download/MashDeck.apk">
-    <img src="https://img.shields.io/badge/DOWNLOAD%20APK-LATEST%20RELEASE-111111?style=for-the-badge&logo=android&logoColor=white&labelColor=333333" alt="Download APK" />
+    <img src="https://img.shields.io/badge/UNDUH%20APK-RILIS%20TERBARU-111111?style=for-the-badge&logo=android&logoColor=white&labelColor=333333" alt="Unduh APK" />
   </a>
-  <img src="https://img.shields.io/badge/PLATFORM-ANDROID%20API%2024%2B-111111?style=for-the-badge&labelColor=333333" alt="Platform" />
-  <img src="https://img.shields.io/badge/PROTOCOL-VSD2%20NATIVE-111111?style=for-the-badge&labelColor=333333" alt="Protocol" />
-  <img src="https://img.shields.io/badge/SECURITY-AES--256--GCM-111111?style=for-the-badge&labelColor=333333" alt="Security" />
-  <img src="https://img.shields.io/badge/LICENSE-MIT-111111?style=for-the-badge&labelColor=333333" alt="License" />
+  <img src="https://img.shields.io/badge/PLATFORM-ANDROID%20API%2024%2B-111111?style=for-the-badge&labelColor=333333" alt="Android API 24+" />
+  <img src="https://img.shields.io/badge/PROTOKOL-VSD2%20NATIVE-111111?style=for-the-badge&labelColor=333333" alt="Protokol VSD2" />
+  <img src="https://img.shields.io/badge/KEAMANAN-AES--256--GCM-111111?style=for-the-badge&labelColor=333333" alt="AES-256-GCM" />
+  <img src="https://img.shields.io/badge/LISENSI-MIT-111111?style=for-the-badge&labelColor=333333" alt="Lisensi MIT" />
 </p>
 
-<br />
+<p align="center">
+  <a href="#fitur-utama">Fitur Utama</a> &bull;
+  <a href="#unduh--pemasangan-apk">Unduh APK</a> &bull;
+  <a href="#arsitektur--tech-stack">Arsitektur</a> &bull;
+  <a href="#kompilasi-dari-kode-sumber">Kompilasi</a> &bull;
+  <a href="#otomatisasi-cicd-github-actions">CI/CD</a> &bull;
+  <a href="#lisensi">Lisensi</a>
+</p>
 
 ---
 
-## Features
+## Fitur Utama
 
-- **Encrypted Local Networking**: Native WebSocket communication with end-to-end ECDH P-256 key exchange and AES-256-GCM symmetric encryption.
-- **Bi-directional Page Sync**: Real-time layout and button state synchronization between mobile keypad and host application.
-- **Virtual Device Slots**: Dynamic multi-profile management allowing independent layouts across different workflows (e.g., Productivity, Streaming, Gaming).
-- **Zero Configuration Discovery**: Instant local network discovery using mDNS, with manual IP address and QR code pairing fallbacks.
-- **Modern Jetpack Compose UI**: Clean dark slate visual styling optimized for OLED displays with tactile haptic feedback.
-- **Completely Local & Subscription-Free**: Runs entirely within your local Wi-Fi network without third-party cloud servers or recurring fees.
-
----
-
-## Download & Installation
-
-Pre-compiled APK releases are available directly under the [Releases](https://github.com/maulana-mash/Mash-Deck/releases) tab.
-
-1. Download **[MashDeck.apk](https://github.com/maulana-mash/Mash-Deck/releases/latest/download/MashDeck.apk)** from the latest release.
-2. Install the package on your Android device (enable *Install unknown apps* if prompted).
-3. Connect your Android device to the same Wi-Fi network as your host computer.
-4. Launch the application to auto-discover and link with your desktop host.
+1. **Jaringan Lokal Terenkripsi Penuh:**
+   - Komunikasi WebSocket native menggunakan pertukaran kunci *end-to-end* **ECDH P-256** dan enkripsi simetris **AES-256-GCM** langsung di jaringan Wi-Fi lokal.
+2. **Sinkronisasi Halaman Dua Arah (*Bi-Directional Sync*):**
+   - Perubahan tata letak, ikon tombol, dan status aktif antara keypad Android dan aplikasi host di PC tersinkronisasi secara waktu nyata.
+3. **Slot Perangkat Virtual Multi-Profil:**
+   - Kelola beberapa tata letak independen secara dinamis untuk beragam skenario kerja seperti Produktivitas, *Streaming*, maupun *Gaming*.
+4. **Penemuan Otomatis Tanpa Konfigurasi (*Zero-Config Discovery*):**
+   - Deteksi host instan di jaringan lokal via **mDNS**, dilengkapi cadangan input alamat IP manual serta pemasangan cepat lewat pemindaian kode QR.
+5. **Antarmuka Jetpack Compose Modern:**
+   - Tampilan gelap monokrom yang tajam untuk layar OLED dilengkapi umpan balik getar taktil (*haptic feedback*).
+6. **100% Lokal & Bebas Langganan:**
+   - Berjalan sepenuhnya di dalam Wi-Fi lokal tanpa server cloud pihak ketiga maupun biaya langganan berulang.
 
 ---
 
-## Architecture & Tech Stack
+## Unduh & Pemasangan APK
 
-- **Target Platform**: Android (Minimum SDK 24 / Nougat, Target SDK 35)
-- **Programming Language**: Kotlin
-- **User Interface**: Jetpack Compose & Material Design 3
-- **Network Engine**: OkHttp 4 (WebSocket), JmDNS (mDNS Service Discovery)
-- **Data Serialization**: Protocol Buffers (Google Protobuf)
-- **Cryptography**: SpongyCastle / BouncyCastle (ECDH P-256, AES-256-GCM)
-- **Image Decompression**: Native LibLZF decompressor and Android Bitmap rendering
+Berkas APK siap pasang tersedia pada halaman [Releases](https://github.com/maulana-mash/Mash-Deck/releases):
+
+1. Unduh **[MashDeck.apk](https://github.com/maulana-mash/Mash-Deck/releases/latest/download/MashDeck.apk)** dari rilis terbaru.
+2. Pasang pada perangkat Android Anda (aktifkan *Install unknown apps* bila diminta).
+3. Hubungkan perangkat Android ke jaringan Wi-Fi yang sama dengan komputer host.
+4. Buka aplikasi untuk menemukan dan menyandingkan perangkat host secara otomatis.
+
+Atau pasang langsung melalui ADB dari komputer:
+```powershell
+adb install -r MashDeck.apk
+```
 
 ---
 
-## Building from Source
+## Arsitektur & Tech Stack
 
-### Prerequisites
-- JDK 17 or higher
+```mermaid
+flowchart LR
+    A["Mash Deck (Android)<br/>Kotlin + Jetpack Compose"] <-->|WebSocket VSD2<br/>ECDH P-256 + AES-256-GCM| H["Stream Deck PC Host<br/>Wi-Fi Lokal"]
+    A -.->|Discovery| M["JmDNS / QR / IP Manual"]
+```
+
+| Lapisan | Teknologi |
+|---|---|
+| **Platform Target** | Android (`minSdk 24` / Nougat hingga `targetSdk 35`) |
+| **Bahasa & UI** | Kotlin, Jetpack Compose, Material Design 3 |
+| **Mesin Jaringan** | OkHttp 4 (WebSocket), JmDNS (*mDNS Service Discovery*) |
+| **Serialisasi Data** | Protocol Buffers (Google Protobuf) |
+| **Kriptografi** | SpongyCastle / BouncyCastle (`ECDH P-256`, `AES-256-GCM`) |
+| **Dekompresi Gambar** | Native LibLZF decompressor & Android Bitmap rendering |
+
+---
+
+## Kompilasi dari Kode Sumber
+
+### Prasyarat
+- JDK 17 atau lebih baru
 - Android SDK (API 34/35)
 
-### Build Steps
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/maulana-mash/Mash-Deck.git
-   cd Mash-Deck
-   ```
-2. Compile the release APK package:
-   ```bash
-   ./gradlew assembleRelease
-   ```
-3. The compiled binary will be placed at:
-   `app/build/outputs/apk/release/app-release.apk`
+### Langkah Build
+```powershell
+git clone https://github.com/maulana-mash/Mash-Deck.git
+cd Mash-Deck
+.\gradlew.bat assembleRelease
+```
+Berkas APK hasil kompilasi tersedia di `app/build/outputs/apk/release/app-release.apk`.
 
 ---
 
-## Automated CI/CD (GitHub Actions)
+## Otomatisasi CI/CD (GitHub Actions)
 
-An automated release workflow is configured in `.github/workflows/release.yml`. When pushing a new version tag (e.g. `v1.0.1`), GitHub Actions will automatically:
-1. Initialize the Android build environment in the cloud runner.
-2. Compile the signed release APK (`MashDeck.apk`).
-3. Publish a new GitHub Release with the APK artifact attached.
+Alur rilis otomatis telah dikonfigurasi di `.github/workflows/release.yml`. Setiap kali tag versi baru di-push (misalnya `v1.0.7`), GitHub Actions otomatis:
+1. Menyiapkan lingkungan build Android di cloud runner.
+2. Mengompilasi berkas rilis APK (`MashDeck.apk`).
+3. Menerbitkan halaman GitHub Release baru beserta artefak APK terlampir.
 
 ---
 
-## License
+## Lisensi
 
-This project is licensed under the terms of the MIT License.
+Proyek ini dilisensikan di bawah **MIT License**.
